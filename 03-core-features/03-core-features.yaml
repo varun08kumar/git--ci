@@ -1,0 +1,21 @@
+name:  step types
+
+on:
+  workflow_dispatch:
+jobs:
+  say-hello-inline-bash:
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "hello"
+  
+  say-hello-inline-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - run: |
+          print("hello from python")
+        shell: python
